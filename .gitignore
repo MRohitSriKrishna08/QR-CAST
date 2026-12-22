@@ -1,0 +1,11 @@
+.gradle/
+**/.gradle/
+**/build/
+**/node_modules/
+work/
+*.iml
+local.properties
+.env
+.env.*
+!**/.env.example
+web/turn-config.js
