@@ -2,6 +2,15 @@
 
 Scan. Connect. Cast. QR Cast pairs an Android screen capture with a browser receiver using WebRTC. The signaling service exchanges pairing and connection messages; it does not carry video.
 
+## Try QR Cast
+
+- **Open the live receiver:** [https://qr-cast.onrender.com/](https://qr-cast.onrender.com/)
+- **Download the Android debug APK:** [QR-Cast-debug.apk](outputs/QR-Cast-debug.apk)
+
+The APK link points to the artifact stored in this repository’s `outputs/` folder. Because this repository is private, only signed-in collaborators can download it from GitHub.
+
+Render may put the free service to sleep when it is idle. If the receiver does not load, wait a little and try again. If it is still unavailable, message the project owner to wake or restart the server.
+
 ## Project layout
 
 - `android/` — Kotlin Android application (QR scanner, MediaProjection foreground service, WebRTC sender)
@@ -18,7 +27,7 @@ Open `android/` in Android Studio and build the `app` release variant. Minimum s
 
 ## Internet deployment and TURN
 
-Deploy `server/` on a Node host with a public HTTPS endpoint and configure the platform's reverse proxy to forward WebSocket upgrades at `/signal`. Set `PORT` as required. `SESSION_TTL_MS` defaults to five minutes. Terminate TLS at the host or reverse proxy. Host the web files with the signaling service or set `WEB_ROOT` to the web directory.
+The receiver and signaling service are deployed at [qr-cast.onrender.com](https://qr-cast.onrender.com/). The Node service serves the web files and handles WebSocket upgrades at `/signal`. For another deployment, use a Node host with public HTTPS/WSS, set `PORT` as required, and set `WEB_ROOT` to the web directory if the host does not run from `server/`. `SESSION_TTL_MS` defaults to five minutes.
 
 The receiver currently uses Google's public STUN service. STUN cannot connect every carrier or firewall. For dependable cross-network support, add a TURN service (for example a managed TURN provider or coturn) and provide its URL, username, and credential through a deployment-generated `web/turn-config.js` loaded before `app.js`:
 
@@ -36,4 +45,4 @@ Android's system consent dialog is required for every capture. The persistent fo
 
 ## Verification
 
-Run `npm start`, then check `http://localhost:8080/health`. Use an Android device to scan the browser code, approve capture, and verify the actual phone display appears. Test direct and TURN-relayed connections on separate networks before claiming broad internet compatibility. The debug APK builds locally; no Android device was attached for a live capture test. No hosted endpoint or release-signed APK is included in this source workspace.
+Run `npm start`, then check `http://localhost:8080/health`. Use an Android device to scan the browser code, approve capture, and verify the actual phone display appears. Test direct and TURN-relayed connections on separate networks before claiming broad internet compatibility. The debug APK is available in `outputs/QR-Cast-debug.apk`. It is a debug-signed build for testing, not a Play Store release.
